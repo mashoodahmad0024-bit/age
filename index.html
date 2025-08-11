@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Everyday Calculators & Tools</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: linear-gradient(135deg, #6dd5ed, #2193b0);
+        color: white;
+        text-align: center;
+    }
+    nav {
+        background: rgba(0,0,0,0.3);
+        padding: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    nav button {
+        background: #ff7e5f;
+        border: none;
+        color: white;
+        padding: 10px 15px;
+        margin: 5px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    nav button:hover {
+        background: #eb6750;
+    }
+    section {
+        display: none;
+        margin-top: 20px;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 10px;
+        width: 90%;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    input, select {
+        padding: 8px;
+        margin: 5px;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+    button.calc {
+        background: #ffe082;
+        color: black;
+        font-weight: bold;
+    }
+    button.calc:hover {
+        background: #ffd54f;
+    }
+    .result {
+        margin-top: 10px;
+        font-weight: bold;
+        color: #ffe082;
+    }
+</style>
+</head>
+<body>
+
+<h1>Everyday Calculators & Tools</h1>
+
+<nav>
+    <button onclick="showTool('age')">Age Calculator</button>
+    <button onclick="showTool('days')">Days Between Dates</button>
+    <button onclick="showTool('percent')">Percentage Calculator</button>
+    <button onclick="showTool('bmi')">BMI Calculator</button>
+    <button onclick="showTool('loan')">Loan / EMI Calculator</button>
+    <button onclick="showTool('unit')">Unit Converter</button>
+    <button onclick="showTool('tip')">Tip Calculator</button>
+    <button onclick="showTool('time')">Time Zone Converter</button>
+</nav>
+
+<!-- Age Calculator -->
+<section id="age">
+    <h2>Age Calculator</h2>
+    <input type="date" id="dob">
+    <button class="calc" onclick="calculateAge()">Calculate</button>
+    <div class="result" id="ageResult"></div>
+</section>
+
+<!-- Days Between Dates -->
+<section id="days">
+    <h2>Days Between Dates</h2>
+    <input type="date" id="date1"> to 
+    <input type="date" id="date2">
+    <button class="calc" onclick="calculateDays()">Calculate</button>
+    <div class="result" id="daysResult"></div>
+</section>
+
+<!-- Percentage Calculator -->
+<section id="percent">
+    <h2>Percentage Calculator</h2>
+    <input type="number" id="part" placeholder="Part">
+    <input type="number" id="whole" placeholder="Whole">
+    <button class="calc" onclick="calculatePercent()">Calculate</button>
+    <div class="result" id="percentResult"></div>
+</section>
+
+<!-- BMI Calculator -->
+<section id="bmi">
+    <h2>BMI Calculator</h2>
+    <input type="number" id="weight" placeholder="Weight (kg)">
+    <input type="number" id="height" placeholder="Height (cm)">
+    <button class="calc" onclick="calculateBMI()">Calculate</button>
+    <div class="result" id="bmiResult"></div>
+</section>
+
+<!-- Loan Calculator -->
+<section id="loan">
+    <h2>Loan / EMI Calculator</h2>
+    <input type="number" id="loanAmount" placeholder="Loan Amount">
+    <input type="number" id="interestRate" placeholder="Interest Rate (%)">
+    <input type="number" id="loanYears" placeholder="Years">
+    <button class="calc" onclick="calculateLoan()">Calculate</button>
+    <div class="result" id="loanResult"></div>
+</section>
+
+<!-- Unit Converter -->
+<section id="unit">
+    <h2>Unit Converter</h2>
+    <p>Length (cm ⇄ inches)</p>
+    <input type="number" id="cm" placeholder="cm">
+    <button class="calc" onclick="cmToInches()">→ Inches</button>
+    <input type="number" id="inches" placeholder="inches">
+    <button class="calc" onclick="inchesToCm()">→ cm</button>
+    <p>Weight (kg ⇄ lbs)</p>
+    <input type="number" id="kg" placeholder="kg">
+    <button class="calc" onclick="kgToLbs()">→ lbs</button>
+    <input type="number" id="lbs" placeholder="lbs">
+    <button class="calc" onclick="lbsToKg()">→ kg</button>
+</section>
+
+<!-- Tip Calculator -->
+<section id="tip">
+    <h2>Tip Calculator</h2>
+    <input type="number" id="bill" placeholder="Bill Amount">
+    <input type="number" id="tipPercent" placeholder="Tip %">
+    <button class="calc" onclick="calculateTip()">Calculate</button>
+    <div class="result" id="tipResult"></div>
+</section>
+
+<!-- Time Zone Converter -->
+<section id="time">
+    <h2>Time Zone Converter</h2>
+    <input type="datetime-local" id="localTime">
+    <select id="timeZone">
+        <option value="-5">New York (GMT-5)</option>
+        <option value="0">London (GMT)</option>
+        <option value="5">Pakistan (GMT+5)</option>
+        <option value="9">Tokyo (GMT+9)</option>
+        <option value="10">Sydney (GMT+10)</option>
+    </select>
+    <button class="calc" onclick="convertTime()">Convert</button>
+    <div class="result" id="timeResult"></div>
+</section>
+
+<script>
+function showTool(id) {
+    document.querySelectorAll('section').forEach(sec => sec.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+}
+
+// Age Calculator
+function calculateAge() {
+    let dob = document.getElementById('dob').value;
+    if (!dob) return;
+    let birthDate = new Date(dob);
+    let now = new Date();
+    let years = now.getFullYear() - birthDate.getFullYear();
+    let months = now.getMonth() - birthDate.getMonth();
+    let days = now.getDate() - birthDate.getDate();
+    if (days < 0) { months--; days += 30; }
+    if (months < 0) { years--; months += 12; }
+    document.getElementById('ageResult').innerText = `${years} years, ${months} months, ${days} days`;
+}
+
+// Days Between Dates
+function calculateDays() {
+    let d1 = new Date(document.getElementById('date1').value);
+    let d2 = new Date(document.getElementById('date2').value);
+    if (!d1 || !d2) return;
+    let diff = Math.abs(d2 - d1);
+    document.getElementById('daysResult').innerText = `${diff / (1000*60*60*24)} days`;
+}
+
+// Percentage Calculator
+function calculatePercent() {
+    let part = parseFloat(document.getElementById('part').value);
+    let whole = parseFloat(document.getElementById('whole').value);
+    if (!part || !whole) return;
+    document.getElementById('percentResult').innerText = `${((part / whole) * 100).toFixed(2)}%`;
+}
+
+// BMI Calculator
+function calculateBMI() {
+    let w = parseFloat(document.getElementById('weight').value);
+    let h = parseFloat(document.getElementById('height').value) / 100;
+    if (!w || !h) return;
+    let bmi = (w / (h * h)).toFixed(2);
+    document.getElementById('bmiResult').innerText = `BMI: ${bmi}`;
+}
+
+// Loan Calculator
+function calculateLoan() {
+    let amount = parseFloat(document.getElementById('loanAmount').value);
+    let rate = parseFloat(document.getElementById('interestRate').value) / 100 / 12;
+    let months = parseFloat(document.getElementById('loanYears').value) * 12;
+    if (!amount || !rate || !months) return;
+    let emi = (amount * rate * Math.pow(1+rate, months)) / (Math.pow(1+rate, months) - 1);
+    document.getElementById('loanResult').innerText = `Monthly EMI: ${emi.toFixed(2)}`;
+}
+
+// Unit Converter
+function cmToInches() { document.getElementById('inches').value = (document.getElementById('cm').value / 2.54).toFixed(2); }
+function inchesToCm() { document.getElementById('cm').value = (document.getElementById('inches').value * 2.54).toFixed(2); }
+function kgToLbs() { document.getElementById('lbs').value = (document.getElementById('kg').value * 2.20462).toFixed(2); }
+function lbsToKg() { document.getElementById('kg').value = (document.getElementById('lbs').value / 2.20462).toFixed(2); }
+
+// Tip Calculator
+function calculateTip() {
+    let bill = parseFloat(document.getElementById('bill').value);
+    let tipPercent = parseFloat(document.getElementById('tipPercent').value);
+    if (!bill || !tipPercent) return;
+    let tip = bill * (tipPercent / 100);
+    document.getElementById('tipResult').innerText = `Tip: ${tip.toFixed(2)}, Total: ${(bill+tip).toFixed(2)}`;
+}
+
+// Time Zone Converter
+function convertTime() {
+    let local = new Date(document.getElementById('localTime').value);
+    let offset = parseInt(document.getElementById('timeZone').value);
+    if (!local) return;
+    let utc = local.getTime() + (local.getTimezoneOffset() * 60000);
+    let newTime = new Date(utc + (3600000 * offset));
+    document.getElementById('timeResult').innerText = `Converted Time: ${newTime.toLocaleString()}`;
+}
+
+// Show first tool by default
+showTool('age');
+</script>
+
+</body>
+</html>
